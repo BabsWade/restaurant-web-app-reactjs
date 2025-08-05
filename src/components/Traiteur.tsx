@@ -26,7 +26,7 @@ const Catering = () => {
   };
 
   return (
-    <section id="catering" className="py-20 bg-[#f9f9f9]">
+    <section id="catering" className="py-20 bg-[#e6f7ef]">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-[#383525] mb-4">Service Traiteur</h2>

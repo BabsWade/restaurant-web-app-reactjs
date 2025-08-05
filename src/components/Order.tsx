@@ -36,7 +36,7 @@ const Order = () => {
     <section
       id="order"
       ref={ref}
-      className={`py-20 bg-[#383525] transition-opacity duration-700 ${
+      className={`py-20 bg-[#008C45] transition-opacity duration-700 ${
         isVisible ? 'animate-fade-in-up' : 'opacity-1'
       }`}
     >
