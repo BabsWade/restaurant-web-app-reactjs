@@ -33,7 +33,7 @@ const Story = () => {
       id="story"
       ref={ref}
       className={`py-20 bg-gradient-to-r from-[#ffffff] to-[#ffffff] transition-opacity duration-700 ${
-        isVisible ? 'animate-slide-up' : 'opacity-0'
+        isVisible ? 'animate-fade-in-up' : 'opacity-0'
       }`}
     >
       <div className="container mx-auto px-4">

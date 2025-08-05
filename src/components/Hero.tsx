@@ -10,7 +10,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden ">
       {/* 🎥 Background Video */}
       <video
         className="absolute inset-0 w-full h-full object-cover z-0"
@@ -28,7 +28,7 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto pt-32">
-        <div className="animate-fade-in-up">
+        <div className="">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
             <Heart className="text-[#CD212A]" size={16} />

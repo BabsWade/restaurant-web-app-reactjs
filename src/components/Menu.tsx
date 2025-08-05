@@ -137,13 +137,13 @@ const menuItems = {
 
 
   return (
-  <section
-      id="menu"
-      ref={ref}
-      className={`py-20 bg-gray-50 transition-opacity duration-700 ${
-        isVisible ? 'animate-slide-up' : 'opacity-0'
-      }`}
-    >
+    <section
+    id="menu"
+    ref={ref}
+    className={`py-20 transition-opacity duration-700 ${
+      isVisible ? 'animate-fade-in-up' : 'opacity-0'
+    }`}
+  >
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">

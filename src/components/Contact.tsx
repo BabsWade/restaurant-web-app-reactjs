@@ -95,7 +95,7 @@ const Contact = () => {
       id="contact"
       ref={ref}
       className={`py-20 bg-[#fdfaf6] transition-opacity duration-700 ${
-        isVisible ? 'animate-slide-up' : 'opacity-0'
+        isVisible ? 'animate-fade-in-up' : 'opacity-0'
       }`}
     >
       <div className="container mx-auto px-4">
