@@ -121,7 +121,7 @@ const Catering = () => {
               type="submit"
               className="bg-[#CD212A] text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-[#a0171f] transition-all duration-300 shadow-md"
             >
-              📩 Demander un devis personnalisé
+              📩 Demander un devis
             </button>
           </div>
         </form>

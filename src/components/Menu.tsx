@@ -140,7 +140,7 @@ const menuItems = {
     <section
     id="menu"
     ref={ref}
-    className={`py-20 transition-opacity duration-700 ${
+    className={`py-20 transition-opacity duration-700 bg-[#f4f4f4] ${
       isVisible ? 'animate-fade-in-up' : 'opacity-0'
     }`}
   >
