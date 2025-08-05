@@ -35,7 +35,7 @@ const Catering = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-gray-200 space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-[#d1e7dd] space-y-6 ">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
