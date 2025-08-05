@@ -8,13 +8,18 @@ const Catering = () => {
     message: '',
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handlePrestationSelect = (prestation: string) => {
+    setFormData({ ...formData, prestation });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Ici, tu peux envoyer les données à un backend, email ou service tiers (formspree, etc.)
     console.log('Formulaire soumis :', formData);
     alert("Votre demande de devis a été envoyée !");
     setFormData({
@@ -25,60 +30,77 @@ const Catering = () => {
     });
   };
 
+  const prestationOptions = ['Mariage', 'Événement', 'Brunch'];
+
   return (
     <section id="catering" className="py-20 bg-[#e6f7ef]">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-[#383525] mb-4">Service Traiteur</h2>
           <p className="text-lg text-gray-700">
-            Pour vos événements spéciaux, notre équipe met les petits plats dans les grands. Mariages, brunchs, fêtes privées… demandez un devis personnalisé.
+            ✨ Faites de votre événement un moment <strong>inoubliable</strong> grâce à notre service traiteur haut de gamme.
+            <br />
+            <span className="text-[#CD212A] font-semibold">Réponse sous 24h garantie</span>
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-[#d1e7dd] space-y-6 ">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-[#d1e7dd] space-y-6 shadow-lg">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
-              />
+              <div className="relative">
+                <span className="absolute left-3 top-3 text-gray-400">
+                  <i className="fas fa-user" />
+                </span>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
+                />
+              </div>
             </div>
 
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Adresse email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
-              />
+              <div className="relative">
+                <span className="absolute left-3 top-3 text-gray-400">
+                  <i className="fas fa-envelope" />
+                </span>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
+                />
+              </div>
             </div>
           </div>
 
           <div>
-            <label htmlFor="prestation" className="block text-sm font-medium text-gray-700 mb-1">Type de prestation</label>
-            <select
-              id="prestation"
-              name="prestation"
-              required
-              value={formData.prestation}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
-            >
-              <option value="">-- Sélectionnez une prestation --</option>
-              <option value="Mariage">Mariage</option>
-              <option value="Événement">Événement</option>
-              <option value="Brunch">Brunch</option>
-            </select>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Type de prestation</label>
+            <div className="flex flex-wrap gap-4">
+              {prestationOptions.map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  onClick={() => handlePrestationSelect(option)}
+                  className={`px-6 py-3 rounded-full border ${
+                    formData.prestation === option
+                      ? 'bg-[#CD212A] text-white border-[#CD212A]'
+                      : 'bg-white text-gray-700 border-gray-300'
+                  } transition-all duration-200 hover:shadow-md`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div>
@@ -90,15 +112,16 @@ const Catering = () => {
               value={formData.message}
               onChange={handleChange}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
+              placeholder="Précisez vos attentes, le nombre de convives, la date souhaitée..."
             ></textarea>
           </div>
 
           <div className="text-center pt-4">
             <button
               type="submit"
-              className="bg-[#CD212A] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#a0171f] transition-all duration-300"
+              className="bg-[#CD212A] text-white px-10 py-4 rounded-full font-semibold text-lg hover:bg-[#a0171f] transition-all duration-300 shadow-md"
             >
-              Demander un devis
+              📩 Demander un devis personnalisé
             </button>
           </div>
         </form>
