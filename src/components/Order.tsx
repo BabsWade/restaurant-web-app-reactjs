@@ -91,20 +91,7 @@ const Order = () => {
           })}
         </div>
 
-        {/* Features */}
-        <div className="bg-white rounded-3xl p-10 max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-[#008C45] mb-6 text-center">
-            Pourquoi choisir notre service ?
-          </h3>
-          <ul className="grid sm:grid-cols-2 gap-4 text-[#383525] font-medium">
-            {features.map((feature, idx) => (
-              <li key={idx} className="flex items-center gap-3">
-                <CheckCircle size={20} className="text-[#008C45]" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
+       
 
         {/* MODAL : Réserver une table */}
         {isModalOpen && (
