@@ -38,7 +38,7 @@ const Hero = () => {
           {/* Main Title */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight">
             Benvenuti alla
-            <span className="block italic" style={{ color: '#CD212A' }}>Pasta <span style={{ color: '#008C45' }}>DA NONNA</span></span>
+            <span className="block italic" style={{ color: '#CD212A' }}>Pasta <span style={{ color: '#008C45' }}>DA NONNA MIA</span></span>
           </h1>
 
           {/* Subtitle */}
