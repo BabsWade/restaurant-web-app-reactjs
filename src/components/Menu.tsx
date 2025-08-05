@@ -147,7 +147,7 @@ const menuItems = {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-[#ffefe7] text-[#5c4930] rounded-full px-4 py-2 mb-4">
+          <div className="inline-flex items-center gap-2 bg-[#CD212A] text-white rounded-full px-4 py-2 mb-4">
             <span className="text-2xl">🍝</span>
             <span className="font-medium">La Nostra Carta</span>
           </div>

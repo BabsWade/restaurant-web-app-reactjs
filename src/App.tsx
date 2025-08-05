@@ -6,7 +6,7 @@ import Story from './components/Story';
 import Order from './components/Order';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Catering from "./components/Catering";
+import Catering from "./components/Traiteur";
 
 function App() {
   const [showModal, setShowModal] = useState(false);
