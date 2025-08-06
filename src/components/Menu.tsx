@@ -50,90 +50,97 @@ const Menu = ({ cart, addToCart, removeFromCart, showModal, setShowModal }) => {
 
 
   const categories = [
-    { id: 'patesfraiches', name: 'NOS PATES FRAICHES', icon: '🧀' },
+    { id: 'pates_fraiches', name: 'NOS PATES FRAICHES', icon: '🧀' },
     { id: 'saucesmaison', name: 'NOS SAUCES MAISON', icon: '🍝' },
     { id: 'dolce', name: 'DOLCE', icon: '🍖' },
-    { id: 'pizze', name: 'Pizze', icon: '🍕' },
-    { id: 'dolci', name: 'Dolci', icon: '🍰' }
+    { id: 'specialites_italiennes', name: 'SPECIALITA ITALIANE', icon: '🍕' },
+    { id: 'plats_chauffes', name: 'I NOSTRI PIATTI CALDI', icon: '🍰' }
   ];
 
   const menuItems = {
-    patesfraiches: [
+    pates_fraiches: [
       {
         name: 'Rigatoni, spaghetti, tagliatelle, torciglioni, pipe rigate',
-        description: 'Pâtes fraîches maison à base de semoule de blé dur et œufs frais.',
-        price: '11,00€/KG',
-        image: 'https://images.pexels.com/photos/28976235/pexels-photo-28976235.jpeg',
-        popular: true,
+        price: '11,00€/kg',
+        description: 'Assortiment de pâtes fraîches artisanales.',
+        image: '/images/pates.jpg',
         vegetarian: true,
+        popular: false
       },
       {
         name: 'Gnocchi frais',
-        description: 'Petits gnocchis traditionnels à base de pomme de terre.',
-        price: '12,00€/KG',
-        image: 'https://images.pexels.com/photos/31235428/pexels-photo-31235428.jpeg',
-        popular: false,
+        price: '12,00€/kg',
+        description: 'Gnocchis maison à base de pommes de terre.',
+        image: '/images/gnocchi.jpg',
         vegetarian: true,
+        popular: false
       },
       {
-        name: 'Ravioli brousse épinard, bolet, speck, boeuf, 3 fromages',
-        description: 'Ravioli frais farcis selon vos envies.',
-        price: '23,00€/KG',
-        image: 'https://images.pexels.com/photos/20169235/pexels-photo-20169235.jpeg',
-        popular: true,
+        name: 'Ravioli (brousse épinard, bolet, speck, bœuf, 3 fromages)',
+        price: '23,00€/kg',
+        description: 'Ravioli farcis avec différentes garnitures au choix.',
+        image: '/images/ravioli.jpg',
         vegetarian: false,
+        popular: false
       }
     ],
     saucesmaison: [
-      { name: 'Bolet', description: 'Champignons, morille, mascarpone', price: '7,00€/2pers', image: 'https://images.pexels.com/photos/28976235/pexels-photo-28976235.jpeg', vegetarian: true },
-      { name: 'Bolognaise', description: 'Boeuf, sauce tomate', price: '7,00€/2pers', image: 'https://images.pexels.com/photos/31235428/pexels-photo-31235428.jpeg', vegetarian: false },
-      { name: 'Salsa', description: 'Sauce tomate classique', price: '5,00€/2pers', image: 'https://images.pexels.com/photos/20169235/pexels-photo-20169235.jpeg', vegetarian: true },
-      { name: 'Pesto maison', description: 'Pesto basilic frais maison', price: '7,00€/2pers', image: '/images/pesto.jpg', vegetarian: true },
-      { name: 'Parmiggiana', description: 'Sauce tomate, aubergine, parmesan', price: '6,50€/2pers', image: '/images/parmiggiana.jpg', vegetarian: true },
-      { name: 'L’Alex', description: 'Seiche, encre de seiche, sauce tomate', price: '8,00€/2pers', image: '/images/lalex.jpg', vegetarian: false },
-      { name: 'La Curry', description: 'Poulet, curry', price: '7,00€/2pers', image: '/images/curry.jpg', vegetarian: false },
-      { name: 'La Saumon', description: 'Saumon frais, mascarpone', price: '7,00€/2pers', image: '/images/saumon.jpg', vegetarian: false },
-      { name: 'La Kev', description: 'Mascarpone, gorgonzola, guanciale', price: '7,50€/2pers', image: '/images/kev.jpg', vegetarian: false },
-      { name: 'La Siciliana', description: 'Anchois, sauce tomate, câpres, olive', price: '6,00€/2pers', image: '/images/siciliana.jpg', vegetarian: false },
-      { name: 'Tonnata', description: 'Sauce tomate, olive, câpres, thon frais', price: '8,00€/2pers', image: '/images/tonnata.jpg', vegetarian: false },
-      { name: 'L’arrabiata', description: 'Sauce tomate, piment', price: '5,50€/2pers', image: '/images/arrabiata.jpg', vegetarian: true },
-      { name: 'La L’aur', description: 'Sauce tomate, ail, persil, olive', price: '6,00€/2pers', image: '/images/laur.jpg', vegetarian: true },
-      { name: 'La Blanche', description: 'Gorgonzola et mascarpone', price: '6,00€/2pers', image: '/images/blanche.jpg', vegetarian: true },
-      { name: 'La Eli', description: 'Mascarpone, curry', price: '5,00€/2pers', image: '/images/eli.jpg', vegetarian: true },
-      { name: 'Crema de pistache', description: 'Crème de pistache douce', price: '7,00€/2pers', image: '/images/pistache.jpg', vegetarian: true },
-      { name: 'Pesto de courgette', description: 'Courgette, basilic, parmesan', price: '7,00€/2pers', image: '/images/courgette.jpg', vegetarian: true }
+      { name: 'Bolet (champignon, morille, mascarpone)', price: '7,00€/2pers', description: 'Sauce aux champignons et mascarpone.', image: '/images/bolet.jpg', vegetarian: true, popular: false },
+      { name: 'Bolognaise (bœuf, sauce tomate)', price: '7,00€/2pers', description: 'Classique sauce bolognaise maison.', image: '/images/bolognaise.jpg', vegetarian: false, popular: false },
+      { name: 'Salsa (sauce tomate)', price: '5,00€/2pers', description: 'Sauce tomate italienne.', image: '/images/salsa.jpg', vegetarian: true, popular: false },
+      { name: 'Pesto maison', price: '7,00€/2pers', description: 'Pesto au basilic frais.', image: '/images/pesto.jpg', vegetarian: true, popular: false },
+      { name: 'Parmiggiana (sauce tomate, aubergine, parmesan)', price: '6,50€/2pers', description: 'Sauce aubergine et parmesan.', image: '/images/parmiggiana.jpg', vegetarian: true, popular: false },
+      { name: 'L’alex (seiche, encre de seiche, sauce tomate)', price: '8,00€/2pers', description: 'Sauce à base de seiche et encre.', image: '/images/lalex.jpg', vegetarian: false, popular: false },
+      { name: 'La curry (poulet, curry)', price: '7,00€/2pers', description: 'Sauce curry au poulet.', image: '/images/curry.jpg', vegetarian: false, popular: false },
+      { name: 'La saumon (saumon frais, mascarpone)', price: '7,00€/2pers', description: 'Sauce au saumon frais et mascarpone.', image: '/images/saumon.jpg', vegetarian: false, popular: false },
+      { name: 'La kev (mascarpone, gorgonzola, guanciale)', price: '7,50€/2pers', description: 'Sauce crémeuse au gorgonzola.', image: '/images/kev.jpg', vegetarian: false, popular: false },
+      { name: 'La siciliana (anchois, sauce tomate, câpres, olive)', price: '6,00€/2pers', description: 'Sauce sicilienne riche et relevée.', image: '/images/siciliana.jpg', vegetarian: false, popular: false },
+      { name: 'Tonnata (sauce tomate, olive, câpres, thon frais)', price: '8,00€/2pers', description: 'Sauce tomate au thon et câpres.', image: '/images/tonnata.jpg', vegetarian: false, popular: false },
+      { name: 'L’arrabiata (sauce tomate, piment)', price: '5,50€/2pers', description: 'Sauce tomate épicée.', image: '/images/arrabiata.jpg', vegetarian: true, popular: false },
+      { name: 'La l’aur (sauce tomate, ail, persil, olive)', price: '6,00€/2pers', description: 'Sauce parfumée à l’ail et au persil.', image: '/images/laur.jpg', vegetarian: true, popular: false },
+      { name: 'La blanche (gorgonzola et mascarpone)', price: '6,00€/2pers', description: 'Sauce crémeuse au fromage.', image: '/images/blanche.jpg', vegetarian: true, popular: false },
+      { name: 'La Eli (mascarpone, curry)', price: '5,00€/2pers', description: 'Sauce douce au curry.', image: '/images/eli.jpg', vegetarian: true, popular: false },
+      { name: 'Crema de pistache', price: '7,00€/2pers', description: 'Crème onctueuse à la pistache.', image: '/images/pistache.jpg', vegetarian: true, popular: false },
+      { name: 'Pesto de courgette', price: '7,00€/2pers', description: 'Variante de pesto aux courgettes.', image: '/images/courgette.jpg', vegetarian: true, popular: false }
     ],
     dolce: [
-      {
-        name: 'Panna cotta',
-        description: 'Dessert italien à la crème vanillée',
-        price: '4,00€',
-        image: '/images/pannacotta.jpg',
-        vegetarian: true,
-      },
-      {
-        name: 'Budino',
-        description: 'Flan italien traditionnel',
-        price: '5,00€',
-        image: '/images/budino.jpg',
-        vegetarian: true,
-      },
-      {
-        name: 'Tiramisu du jour',
-        description: 'Préparé maison selon l\'inspiration du jour',
-        price: '4,00€',
-        image: '/images/tiramisu.jpg',
-        vegetarian: true,
-      },
-      {
-        name: 'Cannoli Nutella ou ricotta sucrée',
-        description: 'Pâtisserie sicilienne croustillante',
-        price: '5,00€',
-        image: '/images/cannoli.jpg',
-        vegetarian: true,
-      }
+      { name: 'Panna cotta', price: '4,00€', description: 'Crème italienne à la vanille.', image: '/images/pannacotta.jpg', vegetarian: true, popular: false },
+      { name: 'Budino', price: '5,00€', description: 'Flan onctueux italien.', image: '/images/budino.jpg', vegetarian: true, popular: false },
+      { name: 'Tiramisu du jour', price: '4,00€', description: 'Tiramisu fait maison.', image: '/images/tiramisu.jpg', vegetarian: true, popular: false },
+      { name: 'Cannoli nutella ou ricotta sucré', price: '5,00€', description: 'Pâtisserie croustillante fourrée.', image: '/images/cannoli.jpg', vegetarian: true, popular: false }
+    ],
+    specialites_italiennes: [
+      { name: 'Arancini (gorgonzola speck / bœuf mozzarella / aubergine mozzarella)', price: '5,00€/pcs', description: 'Boulettes de riz farcies et panées.', image: '/images/arancini.jpg', vegetarian: false, popular: false },
+      { name: 'Bocconcino (mozzarella / bœuf / gorgonzola spéciaux)', price: '3,00€/pcs', description: 'Petites bouchées italiennes.', image: '/images/bocconcino.jpg', vegetarian: false, popular: false },
+      { name: 'Lasagne du jour', price: '11,00€/part', description: 'Lasagne maison selon l’inspiration.', image: '/images/lasagne.jpg', vegetarian: false, popular: false },
+      { name: 'Panini du jour', price: '4,00€/pcs', description: 'Panini chaud du jour.', image: '/images/panini.jpg', vegetarian: false, popular: false },
+      { name: 'Parmiggiana au four', price: '12,00€/part', description: 'Gratin d’aubergines, sauce tomate, parmesan.', image: '/images/parmiggiana-four.jpg', vegetarian: true, popular: false },
+      { name: 'Braciole Calabrese (riz, mortadelle, mozzarella frit)', price: '8,00€/pcs', description: 'Croquette farcie et frite.', image: '/images/braciole.jpg', vegetarian: false, popular: false },
+      { name: 'Salade du jour', price: '8,00€/pcs', description: 'Salade fraîche maison.', image: '/images/salade.jpg', vegetarian: true, popular: false }
+    ],
+    plats_chauffes: [
+      { name: 'L\'alex (seiches, encre de seiche, sauce tomate)', price: '13,00€', description: 'Plat chaud aux seiches et sauce tomate.', image: '/images/lalexchaud.jpg', vegetarian: false, popular: false },
+      { name: 'Arrabiata (sauce tomates cerises, piment)', price: '13,00€', description: 'Pâtes à la sauce arrabiata épicée.', image: '/images/arrabiatachaud.jpg', vegetarian: true, popular: false },
+      { name: 'La L\'Aur (sauce tomates cerises, olives)', price: '13,00€', description: 'Pâtes à la sauce tomate et olives.', image: '/images/laurchaud.jpg', vegetarian: true, popular: false },
+      { name: 'Bolognaise (bœuf, vin, sauce tomate)', price: '11,00€', description: 'Bolognaise cuisinée avec du vin.', image: '/images/bolognaisechaud.jpg', vegetarian: false, popular: false },
+      { name: 'La Blanche (mascarpone, gorgonzola)', price: '13,00€', description: 'Plat chaud à base de fromage.', image: '/images/blanchechaud.jpg', vegetarian: true, popular: false },
+      { name: 'La Curry (poulet, curry, mascarpone)', price: '13,00€', description: 'Plat au poulet curry et mascarpone.', image: '/images/currychaud.jpg', vegetarian: false, popular: false },
+      { name: 'La Kev (gorgonzola, guanciale, mascarpone)', price: '13,00€', description: 'Carbonara revisitée au fromage.', image: '/images/kevchaud.jpg', vegetarian: false, popular: false },
+      { name: 'Vongole (palourdes, sauce tomate, vin blanc)', price: '14,00€', description: 'Pâtes aux palourdes et vin blanc.', image: '/images/vongole.jpg', vegetarian: false, popular: false },
+      { name: 'La Toto (carbonara: guanciale, œuf, parmesan)', price: '13,00€', description: 'Carbonara traditionnelle italienne.', image: '/images/toto.jpg', vegetarian: false, popular: false },
+      { name: 'Parmigiana (aubergines, sauce tomate cerises, parmesan)', price: '12,00€', description: 'Version chaude de la parmigiana.', image: '/images/parmiggianachaud.jpg', vegetarian: true, popular: false },
+      { name: 'Pesto / Pesto courgette', price: '11,00€', description: 'Pâtes au pesto ou pesto courgette.', image: '/images/pestochaud.jpg', vegetarian: true, popular: false },
+      { name: 'La Siciliana (anchois, tomates cerises, câpres, olive)', price: '11,00€', description: 'Pâtes sauce Siciliana.', image: '/images/sicilianachaud.jpg', vegetarian: false, popular: false },
+      { name: 'Salmone (saumon frais, citron, mascarpone)', price: '13,00€', description: 'Saumon frais et sauce crémeuse.', image: '/images/salmone.jpg', vegetarian: false, popular: false },
+      { name: 'Bolets, truffe, morilles, mascarpone', price: '12,00€', description: 'Plat riche aux champignons et truffe.', image: '/images/boletschaud.jpg', vegetarian: true, popular: false },
+      { name: 'La Salsa (sauce tomate italienne)', price: '10,00€', description: 'Plat simple à la sauce tomate.', image: '/images/salsachaud.jpg', vegetarian: true, popular: false },
+      { name: 'Eli (curry, mascarpone)', price: '10,50€', description: 'Plat doux au curry.', image: '/images/elichaud.jpg', vegetarian: true, popular: false },
+      { name: 'Tonno (sauce tomate cerise, olives, câpres, thon rouge)', price: '13,00€', description: 'Plat de pâtes au thon rouge.', image: '/images/tonno.jpg', vegetarian: false, popular: false },
+      { name: 'Pistacchiosa (pistache, mortadelle, mascarpone)', price: '13,00€', description: 'Pistache et mortadelle crémeuse.', image: '/images/pistacchiosa.jpg', vegetarian: false, popular: false }
     ]
   };
+  
+  
 
 
   return (
