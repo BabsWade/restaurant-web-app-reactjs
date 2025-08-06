@@ -9,7 +9,7 @@ const Menu = ({ cart, addToCart, removeFromCart, showModal, setShowModal }) => {
 
 
 
-  const [activeCategory, setActiveCategory] = useState('patesfraiches');
+  const [activeCategory, setActiveCategory] = useState('pates_fraiches');
   const ITEMS_PER_PAGE = 6;
 
   const [ref, isVisible] = useScrollAnimation(); // 👈 hook scroll
