@@ -111,7 +111,7 @@ const FormulesCarousel: React.FC = () => {
     speed: 600,
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: true,
+    arrows: false,
     autoplay: false,
     adaptiveHeight: true,
     beforeChange: (_oldIndex: number, newIndex: number) => {
