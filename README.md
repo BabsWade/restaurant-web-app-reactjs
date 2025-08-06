@@ -71,7 +71,12 @@ npm install
 npm run dev
 ```
 
-4. **Ouvrir dans le navigateur**
+4. **Installer les packages supplémentaires**
+```bash
+npm install react-slick slick-carousel lucide-react swiper
+```
+
+5. **Ouvrir dans le navigateur**
 ```
 http://localhost:5173
 ```
