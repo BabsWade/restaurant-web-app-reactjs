@@ -197,7 +197,7 @@ const Contact = () => {
           {/* Formulaire + Carte */}
           <div className="lg:col-span-2 space-y-8">
             {/* Formulaire */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg">
+            <div className="bg-white rounded-2xl p-8 ">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Envoyez-nous un message</h3>
 
               {isSubmitted && (

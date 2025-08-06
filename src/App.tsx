@@ -7,6 +7,7 @@ import Order from './components/Order';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Catering from "./components/Traiteur";
+import FormulesCarousel from "./components/FormulesCarousel";
 
 function App() {
   const [showModal, setShowModal] = useState(false);
@@ -50,6 +51,9 @@ function App() {
           showModal={showModal}
           setShowModal={setShowModal}
         />
+     
+        <FormulesCarousel />
+
         <Story />
         <Order />
         <Catering />
