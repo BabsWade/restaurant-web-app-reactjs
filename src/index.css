@@ -230,3 +230,13 @@ img:not([src]) {
     display: none !important;
   }
 }
+.slick-dots li button:before {
+  color: #CD212A; /* couleur des points */
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #008C45; /* point actif */
+  opacity: 1;
+}

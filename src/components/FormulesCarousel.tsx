@@ -3,6 +3,9 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { X } from 'lucide-react';
+import { useRef } from 'react';
+
+
 
 const formules = [
   {
@@ -103,7 +106,7 @@ const FormulesCarousel: React.FC = () => {
   };
 
   const settings = {
-    dots: true,
+    dots: false, // on gère les dots manuellement
     infinite: true,
     speed: 600,
     slidesToShow: 1,
@@ -111,14 +114,31 @@ const FormulesCarousel: React.FC = () => {
     arrows: true,
     autoplay: false,
     adaptiveHeight: true,
+    beforeChange: (_oldIndex: number, newIndex: number) => {
+      setCurrentSlide(newIndex);
+    },
   };
+  
+  const sliderRef = useRef<Slider | null>(null);
+const [currentSlide, setCurrentSlide] = useState(0);
 
   return (
     <section className="py-16 bg-[#f4f4f4]" id="formules">
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold text-center mb-10 text-[#CD212A]">Nos Formules</h2>
+        <div className="flex justify-center mb-6 space-x-2">
+  {formules.map((_, index) => (
+    <button
+      key={index}
+      onClick={() => sliderRef.current?.slickGoTo(index)}
+      className={`w-3 h-3 rounded-full ${
+        currentSlide === index ? 'bg-[#CD212A]' : 'bg-gray-300'
+      }`}
+    />
+  ))}
+</div>
 
-        <Slider {...settings}>
+        <Slider ref={sliderRef} {...settings} {...settings}>
           {formules.map((formule) => (
             <div key={formule.id} className="p-6">
               <div className="bg-gradient-to-br from-[#d0f0e0] to-[#ffe5e5] rounded-2xl p-8 max-w-3xl mx-auto text-center">
