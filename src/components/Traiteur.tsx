@@ -35,7 +35,9 @@ const Catering = () => {
   const prestationOptions = ['Mariage', 'Événement', 'Brunch'];
 
   return (
-    <section id="catering" className="py-20 bg-[#e6f7ef]">
+    <section id="catering" className="py-20 bg-gradient-to-br from-[#ffe5e5] to-[#d0f0e0]">
+
+
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-[#383525] mb-4">Service Traiteur</h2>
@@ -46,7 +48,7 @@ const Catering = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-[#d1e7dd] space-y-6 shadow-lg">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-[#008C45] space-y-6 ">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
