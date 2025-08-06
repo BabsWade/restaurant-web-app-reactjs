@@ -5,6 +5,7 @@ const Catering = () => {
     name: '',
     email: '',
     prestation: '',
+    phone: '',
     message: '',
   });
 
@@ -26,6 +27,7 @@ const Catering = () => {
       name: '',
       email: '',
       prestation: '',
+      phone: '',
       message: '',
     });
   };
@@ -81,8 +83,25 @@ const Catering = () => {
                 />
               </div>
             </div>
+           
           </div>
-
+          <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Numéro de téléphone</label>
+              <div className="relative">
+                <span className="absolute left-3 top-3 text-gray-400">
+                  <i className="fas fa-envelope" />
+                </span>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#008C45]"
+                />
+              </div>
+            </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Type de prestation</label>
             <div className="flex flex-wrap gap-4">
@@ -124,6 +143,7 @@ const Catering = () => {
               📩 Demander un devis
             </button>
           </div>
+          
         </form>
       </div>
     </section>
